@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#edf4fc">
+<title>酷狗音乐 · 二楼刷游戏｜交互原型</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/dog.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="boot" aria-labelledby="bootTitle">
+  <img src="assets/dog.webp" alt="">
+  <h1 id="bootTitle">二楼刷游戏</h1>
+  <p id="bootText" role="status">正在准备游戏和音乐</p>
+  <div id="meter"><progress max="100" value="0"></progress><b>0%</b></div>
+  <button id="launch" hidden>进入酷狗音乐</button>
+  <small id="bootHint">首次加载需要一点时间，请保持页面打开</small>
+</section>
+<main id="phone" inert class="preparing">
+  <div id="feed"><div id="cards"></div>
+    <div id="status"><span>19:27</span><svg viewBox="0 0 80 15" width="80"><path d="M2 12V9m5 3V7m5 5V5m5 7V3" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><path d="M25 5q9-8 18 0l-2 2q-7-6-14 0zm3.5 3.5q5.5-5 11 0l-2 2q-3.5-3-7 0zM32 12q2-2 4 0l-2 2zM74 6h1q2 1.5 0 4h-1" fill="currentColor"/><rect x="50" y="2" width="23" height="12" rx="4" fill="currentColor" opacity=".5"/><path d="M62 2H54q-4 0-4 4v4q0 4 4 4h8z" fill="currentColor"/></svg></div>
+    <nav>
+      <button data-do="home" aria-label="返回酷狗首页" data-icon="back"></button>
+      <div id="tabs"><button class="active" data-do="browse" aria-pressed="true">推荐</button><button data-do="mine" aria-pressed="false">收藏</button></div>
+      <button data-do="all" aria-label="全部游戏" data-icon="grid"></button>
+    </nav>
+    <div id="empty" hidden>
+      <b>还没有收藏游戏</b>
+      <p>点游戏右侧的星星，就能在这里找到它</p>
+      <button data-do="browse">去刷游戏</button>
+    </div>
+    <div id="rail">
+      <button data-do="star"><i data-icon="star"></i><span>收藏</span></button>
+    </div>
+    <button data-do="next" id="swipe"><i data-icon="up"></i><span>上滑换游戏</span><small></small></button>
+    <div id="player" class="right" role="group" aria-label="音乐播放器">
+      <div id="controls" class="bar" inert>
+        <button class="track" data-do="songs" aria-label="查看当前歌单"><span><b class="trackName"></b><small class="artist"></small></span></button>
+        <button data-do="play" aria-label="播放音乐"></button>
+        <button data-do="skip" data-icon="skip" aria-label="下一首"></button>
+        <button data-do="songs" data-icon="list" aria-label="播放列表"></button>
+        <button data-do="fold" data-icon="fold" aria-label="收起播放器"></button>
+      </div>
+      <button id="ball" data-do="expand" aria-label="展开音乐播放器" aria-expanded="false" aria-controls="controls">
+        <span class="vinyl"><img alt="" class="art" src="assets/grove.webp"></span>
+        <span class="musicBadge"><i data-icon="music"></i><span class="equalizer"><u></u><u></u><u></u></span></span>
+      </button>
+    </div>
+    <div class="indicator"></div>
+    <div id="playTools">
+      <button id="exitGame" data-do="unimmerse" aria-label="关闭游戏" title="关闭并返回" data-icon="close"></button>
+      <button id="pauseGame" data-do="pauseGame" aria-label="暂停游戏" data-icon="pause"></button>
+      <button id="songSwitch" data-do="musicSwitch" aria-label="播放音乐" data-icon="music"></button>
+      <button id="soundSwitch" data-do="soundSwitch" aria-label="关闭游戏声音"></button>
+      <button data-do="saveGame" id="saveGame" aria-label="收藏游戏" data-icon="star"></button>
+    </div>
+    <button data-do="pauseGame" id="resume" hidden><i data-icon="play"></i>继续游戏</button>
+  </div>
+  <div id="wash"></div>
+  <section id="home" aria-label="酷狗音乐首页">
+    <div id="paper">
+      <div id="paperBody"><div class="demoAccount"><img src="assets/dog.webp" alt="">音乐玩家<small>概念演示</small></div><img src="assets/mix.webp" alt="推荐音乐"><div class="demoSub">你的专属好歌</div><img src="assets/songs.webp" alt=""></div>
+      <img id="header" src="assets/head.webp" alt="">
+    </div>
+    <div id="footer">
+      <img src="assets/puppy.webp" id="pet" alt="">
+      <img src="assets/foot.webp" alt="">
+      <div class="bar" id="homebar">
+        <button class="track" data-do="songs"><img alt="" class="art" src="assets/grove.webp"><span><b class="trackName"></b><small class="artist"></small></span></button>
+        <button data-do="play" aria-label="播放音乐"></button>
+        <button data-do="skip" data-icon="skip" aria-label="下一首"></button>
+        <button data-do="songs" data-icon="list" aria-label="播放列表"></button><div class="line"></div>
+      </div>
+      <div id="invite"><i data-icon="pad"></i>下拉刷游戏</div>
+    </div>
+  </section>
+  <div id="pull"><strong>下拉刷游戏</strong><span>继续下拉</span><i data-icon="down"></i></div>
+  <aside id="shade" hidden><section id="sheet" role="dialog" aria-modal="true"></section></aside>
+  <div role="status" id="toast"></div>
+  <input type="file" id="file" accept="audio/*" hidden>
+  <audio id="audio" preload="none" src="assets/softbreeze.mp3"></audio>
+</main>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body></html>
