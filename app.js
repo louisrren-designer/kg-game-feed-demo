@@ -510,25 +510,50 @@ function drawPull(p,entering=false){
  pull.querySelector('span').textContent=ok?'马上开玩':'请继续下拉'
 }
 const threshold=()=>Math.min(178,phone.clientHeight*.212)
-// The hint moves only the home content. It never locks input or commits a pull.
+// Only a real pull or a visible hint consumes the first-visit cue.
+let cancelHomeHint=()=>{}
 function hintHomePull(){
- if(reduced||document.hidden)return
+ if(reduced)return
  const events=new AbortController()
  const options={signal:events.signal,capture:true}
- function stop(){
-  events.abort()
+ let started=false,timer
+ function suspend(){
+  clearTimeout(timer)
   phone.classList.remove('hintPull')
  }
- for(const event of ['pointerdown','wheel','keydown','visibilitychange']){
-  document.addEventListener(event,stop,options)
+ function stop(){
+  events.abort()
+  suspend()
+  cancelHomeHint=()=>{}
  }
+ function arm(){
+  if(document.hidden||events.signal.aborted)return
+  if(page!=='home'||locked)return stop()
+  if(drag||modal){timer=setTimeout(arm,400);return}
+  phone.classList.add('hintPull')
+ }
+ cancelHomeHint=stop
+ document.addEventListener('visibilitychange',()=>{
+  suspend()
+  started=false
+  if(!document.hidden)arm()
+ },options)
+ phone.addEventListener('pointerdown',()=>{
+  if(started)return stop()
+  suspend()
+  timer=setTimeout(arm,400)
+ },options)
+ paper.addEventListener('animationstart',e=>{
+  if(e.animationName==='homeNudge')started=true
+ },options)
  paper.addEventListener('animationend',e=>{
   if(e.animationName==='homeNudge')stop()
  },options)
- phone.classList.add('hintPull')
+ arm()
 }
 function floorChange(enter,p,ms=dur){
  if(locked)return
+ cancelHomeHint()
 
  home.hidden=false;wash.hidden=false;$('#feed').inert=true
  const end=enter?phone.clientHeight*1.06:0
@@ -628,6 +653,7 @@ phone.onpointermove=e=>{
   d.newY=clamp(d.top+dy,margin,d.range[1]+6-margin)
   translateDock(expanded?d.left:d.newX,d.newY)
  }else if(d.kind==='pull'){
+  if(dy>7)cancelHomeHint()
   d.p=clamp(dy,0,threshold())+Math.sqrt(Math.max(0,dy-threshold()))*6
   drawPull(d.p)
  }else if(d.kind==='slide'&&feedIds().length>1){

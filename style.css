@@ -71,16 +71,16 @@ nav .active{font-weight:700;font-size:5.2cqw;opacity:1}
 #pull i{display:inline-block;vertical-align:middle;width:4cqw}
 #pull.ready i{transform:rotate(180deg)}
 .hintPull #home{background:linear-gradient(180deg,#cceaff,#edf6ff min(10cqh,22cqw))}
-.hintPull #paper{animation:homeNudge 1.05s ease-in-out 3s}
-.hintPull #pull{display:grid!important;place-items:center;top:0!important;width:100%;height:min(9cqh,19cqw);color:#1564a6;animation:nudgeLabel 1.05s ease-in-out 3s}
+.hintPull #paper{animation:homeNudge 1.55s ease-in-out 2s}
+.hintPull #pull{display:grid!important;place-items:center;top:0!important;width:100%;height:min(9cqh,19cqw);color:#1564a6;animation:nudgeLabel 1.55s ease-in-out 2s}
 .hintPull #pull :is(span,i){display:none}
 @keyframes homeNudge{
  0%,100%{transform:translateY(0)}
- 38%,48%{transform:translateY(min(9cqh,19cqw))}
+ 30%,60%{transform:translateY(min(9cqh,19cqw))}
 }
 @keyframes nudgeLabel{
- 0%,15%,87%,100%{opacity:0;transform:translateY(-16px)}
- 38%,48%{opacity:1;transform:translateY(0)}
+ 0%,10%,92%,100%{opacity:0;transform:translateY(-16px)}
+ 30%,60%{opacity:1;transform:translateY(0)}
 }
 #shade{background:#08122358;z-index:3}
 [hidden]{display:none!important}
