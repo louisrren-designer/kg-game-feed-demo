@@ -1,5 +1,5 @@
-const feedParts={"snake": ["games/snake-cd4d7277cb.dat"], "arrow": ["games/arrow-7baa74b621.dat", "games/arrow-d6d410ace4.dat"], "duck": ["games/duck-0ede7fe250.dat"], "coin": ["games/coin-bfc189b22b.dat"]}
-const downloads={"assets/tap.wav": [3884, "d90a222e965e9212"], "assets/softnight.mp3": [480812, "f4b45d218fad5bf2"], "assets/softclouds.mp3": [480812, "ad8d98bded16b243"], "assets/softsoda.mp3": [480812, "b3f136cd88cce9e1"], "assets/gate.wav": [17804, "c5e3ea6d3ca8ef76"], "assets/softbreeze.mp3": [480812, "b4fbced62cef7494"], "assets/splash.wav": [17324, "b01e610e655117c6"], "games/duck-0ede7fe250.dat": [1782685, "0ede7fe250cdd54d"], "games/coin-bfc189b22b.dat": [687219, "bfc189b22bc26b67"], "games/arrow-d6d410ace4.dat": [1829437, "d6d410ace41641be"], "games/arrow-7baa74b621.dat": [3900000, "7baa74b621e2bc4d"], "games/snake-cd4d7277cb.dat": [1835735, "cd4d7277cb173de3"], "games/packs/other-media-e6c03551c003dc.bin.dat": [648405, "e6c03551c003dcb5"], "games/packs/start-media-b98e8e0a68582a.bin.dat": [1538073, "b98e8e0a68582a26"], "games/packs/other-media-f9ba4dc711d172.bin.dat": [648027, "f9ba4dc711d172e9"], "games/packs/level-data-4b930ffa29c143.txt.dat": [366116, "e3bff5af02ddab08"], "games/packs/other-media-61c498500393f1.bin.dat": [644999, "61c498500393f13e"], "games/packs/arrow-67579a5d8a34fd.mp3.dat": [745200, "67579a5d8a34fdbf"], "games/packs/level-data-6620c8349013b7.txt.dat": [471005, "99258548a76bd327"], "games/packs/level-data-7d0b5a710b92a2.txt.dat": [461558, "65c46be424115b01"], "games/packs/other-media-26a7c413a41e81.bin.dat": [634659, "26a7c413a41e81b8"], "games/packs/level-data-26bb8ac39e0caf.txt.dat": [457899, "52c5033a75cf6092"], "games/packs/arrow-b9c16158d70369.mp3.dat": [816912, "b9c16158d70369aa"], "games/packs/level-data-0cb023ac1c92a6.txt.dat": [471030, "6ea48f02d8ebf7a5"], "games/packs/other-media-5d8069652c1171.bin.dat": [482755, "5d8069652c1171cd"], "games/packs/other-media-4a6571835f81a5.bin.dat": [637254, "4a6571835f81a579"], "games/packs/other-media-f98a3361394129.bin.dat": [644696, "f98a3361394129bf"], "games/packs/other-media-36fce4f067bd83.bin.dat": [489052, "36fce4f067bd83fd"], "games/packs/other-media-2d6776092511ce.bin.dat": [649626, "2d6776092511ceef"], "games/packs/other-media-bf562a03c44d72.bin.dat": [603393, "bf562a03c44d7226"], "games/packs/other-media-28e8d53f067177.bin.dat": [646830, "28e8d53f06717736"], "games/packs/other-media-90f8ebd4565172.bin.dat": [505439, "90f8ebd456517217"], "games/packs/other-media-e6a2107ca04299.bin.dat": [647044, "e6a2107ca04299db"], "games/packs/other-media-753395e9c6aff9.bin.dat": [597283, "753395e9c6aff9cd"], "games/packs/other-media-2cbba35235273b.bin.dat": [635783, "2cbba35235273b83"], "games/packs/other-media-2dafcdd44bb53c.bin.dat": [550150, "2dafcdd44bb53c30"], "games/packs/other-media-cbd58e8dcb4cb6.bin.dat": [631033, "cbd58e8dcb4cb651"], "games/packs/other-media-29d291e4de8586.bin.dat": [647765, "29d291e4de858644"], "games/packs/other-media-0a05b29a09cb2b.bin.dat": [645468, "0a05b29a09cb2b83"], "games/packs/arrow-85df62572fc97a.mp3.dat": [768960, "85df62572fc97a4f"], "games/packs/other-media-e995024f72ecdd.bin.dat": [612565, "e995024f72ecdd4d"], "games/packs/other-media-a77cc4842db31c.bin.dat": [619701, "a77cc4842db31c7c"], "games/packs/other-media-cdcf7e3ffa280b.bin.dat": [645560, "cdcf7e3ffa280bf4"], "games/packs/level-data-e739e2c516bd5c.txt.dat": [454803, "fd613ed35ff09956"], "games/packs/other-media-4b16259f489691.bin.dat": [628675, "4b16259f48969144"], "games/packs/other-media-5552e080a57894.bin.dat": [540855, "5552e080a5789496"], "games/packs/other-data-585ad22e07e9d1.txt.dat": [65681, "1d93a54303d65ff4"], "games/packs/other-media-b81fe0148db305.bin.dat": [632013, "b81fe0148db305e9"], "games/packs/other-media-a35d15feb5dec5.bin.dat": [412059, "a35d15feb5dec573"], "games/packs/other-media-3ecfe9382a48c0.bin.dat": [613517, "3ecfe9382a48c00a"], "games/packs/other-media-5934dec5890500.bin.dat": [370769, "5934dec58905004c"], "games/packs/level-data-aaee3950650f99.txt.dat": [479713, "48e45c17e1d43b57"], "games/packs/start-data-300f12fbc53129.txt.dat": [365844, "9b3edf7be0427564"], "games/packs/other-media-a861e88f094cb8.bin.dat": [648915, "a861e88f094cb8a4"], "games/packs/other-media-af1622cdcbb2fe.bin.dat": [438831, "af1622cdcbb2fe19"], "games/packs/start-data-af95bcada3e928.txt.dat": [41260, "36f39564ed05fb44"], "games/packs/other-media-2632bb50c5e69e.bin.dat": [616009, "2632bb50c5e69ecb"], "games/packs/other-media-ea070760f1de6c.bin.dat": [439095, "ea070760f1de6c9c"], "games/packs/other-media-4d02c11e887c22.bin.dat": [345609, "4d02c11e887c220b"], "games/packs/other-media-1e4ef2c69a4db0.bin.dat": [646165, "1e4ef2c69a4db0a6"], "games/packs/other-media-c022b70b46bac4.bin.dat": [617251, "c022b70b46bac48b"], "games/packs/arrow-ddbbaef66cd7ae.mp3.dat": [756864, "ddbbaef66cd7ae44"], "games/packs/other-media-57a3e59ef851c1.bin.dat": [643799, "57a3e59ef851c1ca"], "games/packs/other-media-b04cdceaebe41e.bin.dat": [540490, "b04cdceaebe41e1c"], "games/packs/other-media-78b2fcc86ebd9a.bin.dat": [646590, "78b2fcc86ebd9a8c"], "games/packs/start-media-eccb962cfc4a5f.bin.dat": [597898, "eccb962cfc4a5f88"], "games/packs/level-data-e45599baadba94.txt.dat": [456724, "4a5437066d264245"], "games/packs/other-media-54e4126b1a3dfa.bin.dat": [649767, "54e4126b1a3dfa0e"], "games/packs/arrow-154e6037d5bbd0.mp3.dat": [816912, "154e6037d5bbd066"], "games/packs/arrow-5e8ba8c19e23cb.mp3.dat": [736560, "5e8ba8c19e23cb75"], "games/packs/other-data-21a6320546726d.txt.dat": [83865, "dc43c16ce587c60d"], "games/packs/other-data-bfb0020df3956d.txt.dat": [4543, "e9a09c237c7cb0f3"], "games/packs/other-data-75df2f655bd6d7.txt.dat": [118340, "f80d6b7294dd5672"], "games/packs/other-media-31408993ac18c6.bin.dat": [533791, "31408993ac18c6aa"], "games/packs/level-data-8d1d7ea816ab39.txt.dat": [455426, "49f531c22c12dd05"], "games/packs/other-data-1e54392027d076.txt.dat": [60687, "adbe628320c0634f"], "games/packs/other-data-53e11bdd642e19.txt.dat": [248262, "a2beebfe8e97eae8"], "games/packs/other-media-765d448f195c91.bin.dat": [421286, "765d448f195c91ca"], "games/packs/other-media-90fde82ac163fb.bin.dat": [196200, "90fde82ac163fbfc"], "games/packs/other-media-a8f89c379c2a8d.bin.dat": [598199, "a8f89c379c2a8d8d"], "games/packs/other-media-e511ea6a7bfb53.bin.dat": [646877, "e511ea6a7bfb5307"], "games/packs/level-data-bf911de9981baa.txt.dat": [465327, "4bd5ae703d43dbb5"], "games/packs/other-media-2f19847da569b1.bin.dat": [628775, "2f19847da569b1f3"], "games/packs/other-media-0506068db4a7fd.bin.dat": [557340, "0506068db4a7fdee"]}
+const feedParts={"snake": ["games/snake-02c244a5b6.dat"], "arrow": ["games/arrow-7baa74b621.dat", "games/arrow-d6d410ace4.dat"], "duck": ["games/duck-0ede7fe250.dat"], "coin": ["games/coin-bfc189b22b.dat"]}
+const downloads={"assets/tap.wav": [3884, "d90a222e965e9212"], "assets/softnight.mp3": [480812, "f4b45d218fad5bf2"], "assets/softclouds.mp3": [480812, "ad8d98bded16b243"], "assets/softsoda.mp3": [480812, "b3f136cd88cce9e1"], "assets/gate.wav": [17804, "c5e3ea6d3ca8ef76"], "assets/softbreeze.mp3": [480812, "b4fbced62cef7494"], "assets/splash.wav": [17324, "b01e610e655117c6"], "games/duck-0ede7fe250.dat": [1782685, "0ede7fe250cdd54d"], "games/coin-bfc189b22b.dat": [687219, "bfc189b22bc26b67"], "games/arrow-d6d410ace4.dat": [1829437, "d6d410ace41641be"], "games/arrow-7baa74b621.dat": [3900000, "7baa74b621e2bc4d"], "games/snake-02c244a5b6.dat": [1836505, "02c244a5b607e679"], "games/packs/other-media-e6c03551c003dc.bin.dat": [648405, "e6c03551c003dcb5"], "games/packs/start-media-b98e8e0a68582a.bin.dat": [1538073, "b98e8e0a68582a26"], "games/packs/other-media-f9ba4dc711d172.bin.dat": [648027, "f9ba4dc711d172e9"], "games/packs/level-data-4b930ffa29c143.txt.dat": [366116, "e3bff5af02ddab08"], "games/packs/other-media-61c498500393f1.bin.dat": [644999, "61c498500393f13e"], "games/packs/arrow-67579a5d8a34fd.mp3.dat": [745200, "67579a5d8a34fdbf"], "games/packs/level-data-6620c8349013b7.txt.dat": [471005, "99258548a76bd327"], "games/packs/level-data-7d0b5a710b92a2.txt.dat": [461558, "65c46be424115b01"], "games/packs/other-media-26a7c413a41e81.bin.dat": [634659, "26a7c413a41e81b8"], "games/packs/level-data-26bb8ac39e0caf.txt.dat": [457899, "52c5033a75cf6092"], "games/packs/arrow-b9c16158d70369.mp3.dat": [816912, "b9c16158d70369aa"], "games/packs/level-data-0cb023ac1c92a6.txt.dat": [471030, "6ea48f02d8ebf7a5"], "games/packs/other-media-5d8069652c1171.bin.dat": [482755, "5d8069652c1171cd"], "games/packs/other-media-4a6571835f81a5.bin.dat": [637254, "4a6571835f81a579"], "games/packs/other-media-f98a3361394129.bin.dat": [644696, "f98a3361394129bf"], "games/packs/other-media-36fce4f067bd83.bin.dat": [489052, "36fce4f067bd83fd"], "games/packs/other-media-2d6776092511ce.bin.dat": [649626, "2d6776092511ceef"], "games/packs/other-media-bf562a03c44d72.bin.dat": [603393, "bf562a03c44d7226"], "games/packs/other-media-28e8d53f067177.bin.dat": [646830, "28e8d53f06717736"], "games/packs/other-media-90f8ebd4565172.bin.dat": [505439, "90f8ebd456517217"], "games/packs/other-media-e6a2107ca04299.bin.dat": [647044, "e6a2107ca04299db"], "games/packs/other-media-753395e9c6aff9.bin.dat": [597283, "753395e9c6aff9cd"], "games/packs/other-media-2cbba35235273b.bin.dat": [635783, "2cbba35235273b83"], "games/packs/other-media-2dafcdd44bb53c.bin.dat": [550150, "2dafcdd44bb53c30"], "games/packs/other-media-cbd58e8dcb4cb6.bin.dat": [631033, "cbd58e8dcb4cb651"], "games/packs/other-media-29d291e4de8586.bin.dat": [647765, "29d291e4de858644"], "games/packs/other-media-0a05b29a09cb2b.bin.dat": [645468, "0a05b29a09cb2b83"], "games/packs/arrow-85df62572fc97a.mp3.dat": [768960, "85df62572fc97a4f"], "games/packs/other-media-e995024f72ecdd.bin.dat": [612565, "e995024f72ecdd4d"], "games/packs/other-media-a77cc4842db31c.bin.dat": [619701, "a77cc4842db31c7c"], "games/packs/other-media-cdcf7e3ffa280b.bin.dat": [645560, "cdcf7e3ffa280bf4"], "games/packs/level-data-e739e2c516bd5c.txt.dat": [454803, "fd613ed35ff09956"], "games/packs/other-media-4b16259f489691.bin.dat": [628675, "4b16259f48969144"], "games/packs/other-media-5552e080a57894.bin.dat": [540855, "5552e080a5789496"], "games/packs/other-data-585ad22e07e9d1.txt.dat": [65681, "1d93a54303d65ff4"], "games/packs/other-media-b81fe0148db305.bin.dat": [632013, "b81fe0148db305e9"], "games/packs/other-media-a35d15feb5dec5.bin.dat": [412059, "a35d15feb5dec573"], "games/packs/other-media-3ecfe9382a48c0.bin.dat": [613517, "3ecfe9382a48c00a"], "games/packs/other-media-5934dec5890500.bin.dat": [370769, "5934dec58905004c"], "games/packs/level-data-aaee3950650f99.txt.dat": [479713, "48e45c17e1d43b57"], "games/packs/start-data-300f12fbc53129.txt.dat": [365844, "9b3edf7be0427564"], "games/packs/other-media-a861e88f094cb8.bin.dat": [648915, "a861e88f094cb8a4"], "games/packs/other-media-af1622cdcbb2fe.bin.dat": [438831, "af1622cdcbb2fe19"], "games/packs/start-data-af95bcada3e928.txt.dat": [41260, "36f39564ed05fb44"], "games/packs/other-media-2632bb50c5e69e.bin.dat": [616009, "2632bb50c5e69ecb"], "games/packs/other-media-ea070760f1de6c.bin.dat": [439095, "ea070760f1de6c9c"], "games/packs/other-media-4d02c11e887c22.bin.dat": [345609, "4d02c11e887c220b"], "games/packs/other-media-1e4ef2c69a4db0.bin.dat": [646165, "1e4ef2c69a4db0a6"], "games/packs/other-media-c022b70b46bac4.bin.dat": [617251, "c022b70b46bac48b"], "games/packs/arrow-ddbbaef66cd7ae.mp3.dat": [756864, "ddbbaef66cd7ae44"], "games/packs/other-media-57a3e59ef851c1.bin.dat": [643799, "57a3e59ef851c1ca"], "games/packs/other-media-b04cdceaebe41e.bin.dat": [540490, "b04cdceaebe41e1c"], "games/packs/other-media-78b2fcc86ebd9a.bin.dat": [646590, "78b2fcc86ebd9a8c"], "games/packs/start-media-eccb962cfc4a5f.bin.dat": [597898, "eccb962cfc4a5f88"], "games/packs/level-data-e45599baadba94.txt.dat": [456724, "4a5437066d264245"], "games/packs/other-media-54e4126b1a3dfa.bin.dat": [649767, "54e4126b1a3dfa0e"], "games/packs/arrow-154e6037d5bbd0.mp3.dat": [816912, "154e6037d5bbd066"], "games/packs/arrow-5e8ba8c19e23cb.mp3.dat": [736560, "5e8ba8c19e23cb75"], "games/packs/other-data-21a6320546726d.txt.dat": [83865, "dc43c16ce587c60d"], "games/packs/other-data-bfb0020df3956d.txt.dat": [4543, "e9a09c237c7cb0f3"], "games/packs/other-data-75df2f655bd6d7.txt.dat": [118340, "f80d6b7294dd5672"], "games/packs/other-media-31408993ac18c6.bin.dat": [533791, "31408993ac18c6aa"], "games/packs/level-data-8d1d7ea816ab39.txt.dat": [455426, "49f531c22c12dd05"], "games/packs/other-data-1e54392027d076.txt.dat": [60687, "adbe628320c0634f"], "games/packs/other-data-53e11bdd642e19.txt.dat": [248262, "a2beebfe8e97eae8"], "games/packs/other-media-765d448f195c91.bin.dat": [421286, "765d448f195c91ca"], "games/packs/other-media-90fde82ac163fb.bin.dat": [196200, "90fde82ac163fbfc"], "games/packs/other-media-a8f89c379c2a8d.bin.dat": [598199, "a8f89c379c2a8d8d"], "games/packs/other-media-e511ea6a7bfb53.bin.dat": [646877, "e511ea6a7bfb5307"], "games/packs/level-data-bf911de9981baa.txt.dat": [465327, "4bd5ae703d43dbb5"], "games/packs/other-media-2f19847da569b1.bin.dat": [628775, "2f19847da569b1f3"], "games/packs/other-media-0506068db4a7fd.bin.dat": [557340, "0506068db4a7fdee"]}
 const partRequests=new Map()
 const gameCache=(async()=>{
  try{return window.isSecureContext?await caches.open('kg-feed7-v3'):null}catch{return null}
@@ -74,6 +74,12 @@ async function preloadAll(progress){
  const failed=tasks.find(t=>t.status==='rejected')
  if(failed)throw failed.reason
 }
+// Player and demo start together. Decompress their common source only once.
+let snakeSource
+function inflateGame(pieces){
+ const stream=new Blob(pieces).stream().pipeThrough(new DecompressionStream('gzip'))
+ return new Response(stream).text()
+}
 async function loadLiveFrame(g,f){
  const status=g.owner?{}:g.el.querySelector('.loading')
  const parts=feedParts[g.icon],progress=parts.map(()=>0)
@@ -93,13 +99,14 @@ async function loadLiveFrame(g,f){
    return b
   }))
   if(g.frame!==f)return
-  const stream=new Blob(pieces).stream().pipeThrough(new DecompressionStream('gzip'))
-  const body=await new Response(stream).text()
+  const body=await (g.icon==='snake'
+   ? (snakeSource??=inflateGame(pieces).finally(()=>{snakeSource=null}))
+   : inflateGame(pieces))
   if(g.frame!==f)return
   status.textContent='正在启动'+g.title
   // The initial empty frame fires load too. Only the actual game may receive play state.
   f.onload=()=>{f.dataset.loaded=1;syncFrames()}
-  f.srcdoc=gameDocument(body)
+  f.srcdoc=gameDocument(body,g)
  }catch(err){if(g.frame===f){status.textContent='加载失败，请返回后点重玩';g.fail?.(err)}}
 }
 addEventListener('message',async e=>{
@@ -347,7 +354,17 @@ function guardGestures(){
  }
 }
 guardGestures()
-function gameDocument(html){
+function gameDocument(html,g){
+ // Keep controls below the feed header, while the scene continues behind it.
+ if(g.owner){
+  const safe='calc(max(5.7vh,env(safe-area-inset-top)) + 11vw + 6px)'
+  const css=g.icon==='arrow'
+   ? '#hud,#hud:not([hidden])~#top{--hy:'+safe+'!important}#hud{background:linear-gradient(#03171b70,transparent 34%,transparent 80%,#061b2080)!important}'
+   : g.icon==='coin'
+   ? 'main{top:'+safe+'}html:not(.immersive) body:before,html:not(.immersive) body:after{display:block}#game{box-shadow:none;mask-image:linear-gradient(transparent,#000 2%)}'
+   : ''
+  if(css)html=html.replace('</head>','<style>'+css+'</style></head>')
+ }
  const guard='<style>*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none!important}button,[role=button],canvas{touch-action:none!important}</style>'+
   '<script>('+guardGestures.toString()+')()<\/script>'
  return html.replace('</head>',()=>guard+'</head>')
@@ -366,32 +383,37 @@ function mountGame(g,restart=false){
  }
  const source=$('#source-'+g.icon)
  if(source){
-  f.srcdoc=gameDocument(source.textContent.replaceAll('__KG_LT__','<'))
+  f.srcdoc=gameDocument(source.textContent.replaceAll('__KG_LT__','<'),g)
  }else fetch('games/'+g.icon+'.html').then(r=>{
   if(!r.ok)throw Error(g.title)
   return r.text()
- }).then(html=>{if(g.frame===f)f.srcdoc=gameDocument(html)}).catch(err=>g.fail?.(err))
+ }).then(html=>{if(g.frame===f)f.srcdoc=gameDocument(html,g)}).catch(err=>g.fail?.(err))
  f.onload=()=>{f.dataset.loaded=1;syncFrames()}
  stage.append(f)
 }
-// The prepared frame belongs exclusively to the player, even before the
-// first visit. Only the visible card gets a disposable autoplay frame.
+// Keep the expensive Cocos preview paused between swipes. Other external
+// games share one replaceable slot. Neither uses the player's frame.
 let extra=null
+function newPreview(g){
+ const stage=document.createElement('div')
+ stage.className='stage spare'
+ stage.setAttribute('aria-hidden','true')
+ g.el.append(stage)
+ const copy={owner:g,id:g.id,icon:g.icon,title:g.title+'演示',el:g.el,stage}
+ g.preview=copy
+ return copy
+}
 function previewOf(g){
  if(g.preview)return g.preview
- if(extra){
+ if(g.icon!=='snake'&&extra){
   extra.frame?.remove()
   extra.frame=null
   extra.stage.remove()
   extra.owner.preview=null
   extra.owner.el.classList.remove('showSpare')
  }
- const stage=document.createElement('div')
- stage.className='stage spare'
- stage.setAttribute('aria-hidden','true')
- g.el.append(stage)
- const copy={owner:g,id:g.id,icon:g.icon,title:g.title+'演示',el:g.el,stage}
- g.preview=extra=copy
+ const copy=newPreview(g)
+ if(g.icon!=='snake')extra=copy
  mountGame(copy)
  return copy
 }
@@ -453,10 +475,14 @@ function setImmersive(on){
  updateRail();resize()
 }
 window.addEventListener('message',e=>{
- const g=extra?.frame?.contentWindow===e.source?extra:games.find(g=>g.frame&&g.frame.contentWindow===e.source)
+ const owner=games.find(g=>g.frame?.contentWindow===e.source||g.preview?.frame?.contentWindow===e.source)
+ const g=owner?.frame?.contentWindow===e.source?owner:owner?.preview
  if(!g)return
  if(g.owner){
-  if(e.data==='kgPaint'){g.stage.classList.add('loaded');syncFrames()}
+  if(e.data==='kgPaint'){
+   g.stage.classList.add('loaded');g.prepared=true;g.ready?.();syncFrames()
+  }
+  if(e.data==='kgSnakeError'||e.data==='kgWebGL')g.fail?.(Error(g.title))
   if(e.data==='kgReady')syncFrames()
   return
  }
@@ -805,7 +831,13 @@ async function prepare(){
   let n=0
   const show=()=>showLoad(90+10*n/imported.length,'正在启动游戏','已就绪 '+(n+3)+' / '+games.length)
   show()
-  const results=await Promise.allSettled(imported.map(async g=>{await prepareFrame(g);n++;show()}))
+  const results=await Promise.allSettled(imported.map(async g=>{
+   if(g.icon==='snake'){
+    const demo=g.preview||newPreview(g)
+    await Promise.all([prepareFrame(g),prepareFrame(demo)])
+   }else await prepareFrame(g)
+   n++;show()
+  }))
   const failed=results.find(r=>r.status==='rejected')
   if(failed)throw failed.reason
   $('#bootText').textContent='7 款游戏已就绪'

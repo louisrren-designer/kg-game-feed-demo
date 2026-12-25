@@ -317,7 +317,31 @@ body{grid-template-columns:max-content;grid-template-rows:max-content;place-cont
  visibility:visible;pointer-events:none;z-index:0;
  mask-image:linear-gradient(transparent,#000 2%,#000 75%,transparent 98%)
 }
-#phone:not(.immersive) .duck .stage{top:9.6cqh;height:83cqh}
+#phone:not(.immersive) .imported:not(.duck) .stage.spare{
+ top:0;height:95.4cqh;
+ mask-image:linear-gradient(#000 78%,transparent 98%)
+}
+#phone:not(.immersive) .imported:after{
+ background:linear-gradient(180deg,#08132a78,#08132a44 9%,transparent 20%),linear-gradient(0deg,#0c0e15fa 1%,#0c0e15d9 10%,#0a10173b 23%,transparent 33%)
+}
+#phone:not(.immersive) .duck .stage{
+ top:calc(max(5.4cqh,env(safe-area-inset-top)) + 11cqw);height:83cqh;
+ mask-image:linear-gradient(transparent,#000 1.1%,#000 75%,transparent 98%)
+}
+#phone:not(.immersive) .duck:before{
+ inset:0;filter:none;opacity:1;
+ background:linear-gradient(#f7edd8,#fbf2e3 12%,#faefd9 65%,#35554b)
+}
+#phone:not(.immersive) .duck:after{
+ background:linear-gradient(0deg,#0c0e15fa 1%,#0c0e15d9 10%,#0a10173b 23%,transparent 33%)
+}
+#phone:not(.immersive) :is(#status,nav){text-shadow:0 1px 4px #06132b88}
+#phone:not(.immersive) nav>button svg{filter:drop-shadow(0 1px 2px #06132b99)}
+#phone:not(.immersive) #feed:has(.duck:not([hidden],[inert])) :is(#status,nav,#tabs button){
+ color:#244942;text-shadow:0 1px 3px #fff7
+}
+#phone:not(.immersive) #feed:has(.duck:not([hidden],[inert])) nav>button svg{filter:none}
+
 #phone:not(.immersive) .card.imported:after{z-index:1}
 #phone:not(.immersive) .imported .info{z-index:2}
 #phone:not(.immersive) .imported .preview{z-index:3}
