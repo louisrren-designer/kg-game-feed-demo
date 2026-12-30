@@ -281,7 +281,7 @@ function render(g){
   label(g.fresh?'刷新了最高分！':'最高 '+best[g.id]+' 分',195,y+h*.109,14,'#4980db',600,false)
   for(let i=0;i<2;i++){
    box(68+132*i,y+h*.24,122,h*.179,24,i?'#e8efff':'#167dfc')
-   label(i?(inMine&&saved.length===1?'去刷游戏':'下一个'):'再来一局',129+132*i,y+h*.33,16,i?'#1976ef':'white',650,false)
+   label(i?(inMine?'返回收藏':'下一个'):'再来一局',129+132*i,y+h*.33,16,i?'#1976ef':'white',650,false)
   }
  }
 }

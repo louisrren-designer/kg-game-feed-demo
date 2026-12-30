@@ -150,7 +150,7 @@ const tracks=[
  {title:'霓虹末班车',artist:'纯音乐 · 电子放克',src:'assets/softnight.mp3',cover:'assets/neon.webp'}
 ]
 const count=tracks.length, order=[6,5,0,3,4,1,2]
-let track=0,inMine=false,lastAll=6,lastMine=null,expanded=false
+let track=0,inMine=false,lastAll=6,resumeAll=false,expanded=false
 let immersive=false,paused=false
 const mutedGames=load('gameMute',{})
 if(mutedGames.snake===undefined){
@@ -158,7 +158,7 @@ if(mutedGames.snake===undefined){
 }
 const effects=['assets/tap.wav','assets/gate.wav','assets/splash.wav'].map(path=>({path,audio:new Audio()}))
 function canHear(g){
- return page==='feed'&&immersive&&!paused&&!empty()&&!document.hidden&&g.id===idx&&audio.paused&&!mutedGames[g.icon]
+ return page==='feed'&&immersive&&!paused&&!document.hidden&&g.id===idx&&audio.paused&&!mutedGames[g.icon]
 }
 function playEffect(g){
  if(!canHear(g))return
@@ -184,8 +184,37 @@ function setManualMute(g,value){
  toast(value?'游戏已静音':audio.paused?'游戏声音已开启':'暂停音乐后恢复游戏声音')
 }
 const position=load('freePlayerV2',{x:.006,y:.367})
-const feedIds=()=>inMine?saved:order
-const empty=()=>inMine&&!saved.length
+const favorites=$('#favorites'),favList=$('#favList'),manage=$('#manage')
+const listing=()=>inMine&&!immersive
+let managing=false,favOffset=0
+const favDetail=['左右点按，踩着云朵往上跳','左右拖动，接住下落的音符','点按相连的同色水果','左右走位，招募弓手闯关','长按发射，推落金币','点蛇头，按顺序移开小蛇','旋转木盒，送小鸭回窝']
+function renderFavorites(){
+ const offset=favorites.hidden?favOffset:favorites.scrollTop
+ favorites.hidden=!saved.length
+ $('#empty').hidden=!!saved.length
+ if(!saved.length){managing=false;favOffset=0;favList.replaceChildren();return}
+ $('#favCount').textContent='已收藏 '+saved.length+' 款'
+ manage.textContent=managing?'完成':'管理'
+ manage.setAttribute('aria-pressed',String(managing))
+ favorites.classList.toggle('editing',managing)
+ const rows=saved.map(i=>{
+  const g=games[i],row=document.createElement('li'),btn=document.createElement('button')
+  const label=managing?'移除':g.phase==='end'?'再玩':g.visited?'继续':'开玩'
+  btn.dataset.do=(managing?'remove':'favorite')+i
+  btn.setAttribute('aria-label',label+'，'+g.title)
+  const content=managing?row:btn
+  content.className='favRow'
+  content.innerHTML='<span class="favArt icon'+i+'"><img alt="" src="'+thumbPath(g.icon)+'"></span>'+
+   '<span class="favText"><b>'+g.title+'</b><small>'+favDetail[i]+'</small></span>'
+  const action=document.createElement('span')
+  action.className='favAction';action.textContent=label
+  btn.append(action)
+  row.append(btn)
+  return row
+ })
+ favList.replaceChildren(...rows)
+ favorites.scrollTop=offset
+}
 function toast(str){
  const el=$('#toast');el.textContent=str;el.style.opacity=1
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,1450)
@@ -278,49 +307,60 @@ function updateRail(){
   btn.classList.toggle('saved',v);btn.setAttribute('aria-pressed',String(v))
  }
  b.lastChild.textContent=v?'已收藏':'收藏'
- phone.classList.toggle('noGames',empty())
- phone.classList.toggle('embedded',!empty()&&games[idx].external)
+ phone.classList.toggle('embedded',!listing()&&games[idx].external)
  for(const tab of $$('#tabs button')){
   const active=tab.dataset.do===(inMine?'mine':'browse')
   tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active))
  }
- const one=inMine&&saved.length===1
- swipe.classList.toggle('single',one)
- swipe.querySelector('span').textContent=one?'去刷更多游戏':'上滑换游戏'
- swipe.querySelector('small').textContent=inMine&&!one?(saved.indexOf(idx)+1)+' / '+saved.length:''
- $('#empty').hidden=!empty()
- cards.hidden=rail.hidden=swipe.hidden=empty()
-
+ phone.classList.toggle('library',listing())
+ cards.hidden=rail.hidden=swipe.hidden=listing()
+ if(listing())renderFavorites()
+ else favorites.hidden=$('#empty').hidden=true
  placeDock();syncFrames()
 }
 function switchTab(tab){
- $('#toast').style.opacity=0
  const mine=tab==='mine'
- if(mine===inMine)return
- if(!inMine)lastAll=idx
- else if(!empty())lastMine=idx
- const before=idx,wasEmpty=empty()
- idx=mine?(saved.includes(lastMine)?lastMine:saved[0]??idx):lastAll
+ if(mine===inMine){
+  if(mine&&immersive)setImmersive(false)
+  return
+ }
+ $('#toast').style.opacity=0
+ if(mine){
+  lastAll=idx;resumeAll=immersive
+ }else{
+  if(listing()&&!favorites.hidden)favOffset=favorites.scrollTop
+  idx=lastAll
+ }
+ managing=false
  inMine=mine
- if(immersive&&(wasEmpty||empty()||before!==idx))activateGame()
- updateRail();resize()
- if(!reduced)(empty()?$('#empty'):cards).animate([{opacity:.55,transform:'translateX('+(mine?12:-12)+'px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
+ const play=!mine&&resumeAll
+ if(immersive!==play)setImmersive(play)
+ else{
+  if(play)activateGame()
+  updateRail();resize()
+ }
+ const target=listing()?(saved.length?favorites:$('#empty')):cards
+ if(!reduced&&!immersive)target.animate([{opacity:.55,transform:'translateX('+(mine?12:-12)+'px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
 }
-function starGame(){
- const old=saved.indexOf(idx)
+function starGame(id=idx){
+ const old=saved.indexOf(id)
  if(old>=0){
   saved.splice(old,1)
-  if(inMine){
-   idx=saved.length?saved[old%saved.length]:lastAll
-  }
   toast('已取消收藏')
- }else{saved.unshift(idx);toast('已加入收藏')}
+ }else{saved.unshift(id);favOffset=0;toast('已加入收藏')}
  save('saved',saved)
- if(immersive&&inMine)activateGame()
- updateRail();resize()
+ updateRail()
+}
+function chooseFavorite(id){
+ if(!listing()||!saved.includes(id))return
+ favOffset=favorites.scrollTop
+ managing=false
+ idx=id
+ layout()
+ setImmersive(true)
 }
 function layout(offset=0){
- const ids=feedIds(),n=ids.length,current=ids.indexOf(idx)
+ const ids=order,n=ids.length,current=ids.indexOf(idx)
  for(const g of games){
   const rank=ids.indexOf(g.id)
   let pos=(rank-current+n)%n
@@ -331,9 +371,8 @@ function layout(offset=0){
  }
 }
 function moveFeed(dir,offset=0){
- if(immersive||locked||empty())return
- const ids=feedIds(),n=ids.length
- if(n===1){if(dir)toast('目前只收藏了这款游戏');layout();return}
+ if(immersive||locked||listing())return
+ const ids=order,n=ids.length
  
  const next=ids[(ids.indexOf(idx)+dir+n)%n]
 
@@ -421,7 +460,7 @@ function syncFrames(){
  syncSound()
  for(const g of games){
   if(!g.external)continue
-  const active=page==='feed'&&!empty()&&g.id===idx
+  const active=page==='feed'&&!listing()&&g.id===idx
   const running=active&&!document.hidden&&!modal&&!expanded&&!paused
   if(active&&!immersive&&!g.preview)previewOf(g)
   const showing=immersive?g:g.preview
@@ -448,19 +487,17 @@ function pausePlay(on){
  syncFrames()
 }
 function activateGame(){
- if(!empty()){
-  const g=games[idx]
-  g.visited=true
-  if(!g.external){
-   if(g.phase==='end')reset(g)
-   if(g.phase==='idle')begin(g)
-   g.paused=false
-  }
+ const g=games[idx]
+ g.visited=true
+ if(!g.external){
+  if(g.phase==='end')reset(g)
+  if(g.phase==='idle')begin(g)
+  g.paused=false
  }
  pausePlay(false)
 }
 function setImmersive(on){
- if(immersive===on||(on&&empty())||page!=='feed')return
+ if(immersive===on||page!=='feed')return
  immersive=on
  phone.classList.toggle('immersive',on)
  if(on){
@@ -469,10 +506,14 @@ function setImmersive(on){
   $('#exitGame').focus({preventScroll:true})
  }else{
   pausePlay(false)
-  const target=empty()?$('#empty button'):games[idx].el.querySelector('[data-do=immerse]')
-  target.focus({preventScroll:true})
  }
  updateRail();resize()
+ if(!on){
+  const target=listing()
+   ? favList.querySelector('[data-do="favorite'+idx+'"]')||(saved.length?manage:$('#empty button'))
+   : games[idx].el.querySelector('[data-do=immerse]')
+  target?.focus({preventScroll:true})
+ }
 }
 window.addEventListener('message',e=>{
  const owner=games.find(g=>g.frame?.contentWindow===e.source||g.preview?.frame?.contentWindow===e.source)
@@ -489,7 +530,7 @@ window.addEventListener('message',e=>{
  if(g.visited&&g.icon==='snake'&&e.data?.kind==='kgSnakeSave'&&typeof e.data.value==='string'&&e.data.value.length<1000000){
   save('snakeProgress',e.data.value);return
  }
- if(e.data?.kind==='kgManualMute'&&typeof e.data.value==='boolean'&&immersive&&g.id===idx&&!empty()){
+ if(e.data?.kind==='kgManualMute'&&typeof e.data.value==='boolean'&&immersive&&g.id===idx){
   setManualMute(g,e.data.value);return
  }
  if(e.data==='kgPrepared'||e.data==='kgPaint'){g.prepared=true;g.ready?.()}
@@ -611,37 +652,55 @@ function act(a){
  if(['browse','mine'].includes(a)){
   switchTab(a);return
  }
+ if(listing()){
+  if(a==='manage'){managing=!managing;renderFavorites();return}
+  if(a.startsWith('favorite')){chooseFavorite(+a.slice(8));return}
+  if(a.startsWith('remove')&&managing){
+   const id=+a.slice(6)
+   if(saved.includes(id))starGame(id)
+   return
+  }
+ }
  if(immersive){
   if(a==='musicSwitch'){toggleMusic();return}
-  if(a==='soundSwitch'&&!empty()){const g=games[idx];setManualMute(g,!mutedGames[g.icon]);return}
+  if(a==='soundSwitch'){const g=games[idx];setManualMute(g,!mutedGames[g.icon]);return}
   if(a==='unimmerse')setImmersive(false)
-  if(a==='pauseGame'&&!empty())pausePlay(!paused)
-  if(a==='saveGame'){
-   if(!empty())starGame()
-  }
-  if(a==='next'){setImmersive(false);act('next')}
+  if(a==='pauseGame')pausePlay(!paused)
+  if(a==='saveGame')starGame()
+  if(a==='next'){setImmersive(false);if(!inMine)moveFeed(1)}
   return
  }
  if(a==='immerse'){setImmersive(true);return}
- if(a==='home')floorChange(false,phone.clientHeight*1.06)
+ if(a==='home'){
+  if(managing){managing=false;renderFavorites()}
+  floorChange(false,phone.clientHeight*1.06)
+ }
  if(a==='enter')floorChange(true,0,dur*1.34)
 
- if(a==='next'){if(feedIds().length===1)switchTab('browse');else moveFeed(1)}
+ if(a==='next')moveFeed(1)
  if(a==='star')starGame()
  if(a.startsWith('go')){
   const i=+a.slice(2);closeSheet()
-  inMine=false;idx=i;layout();updateRail();setImmersive(true)
+  inMine=false;managing=false;idx=i;layout();updateRail();setImmersive(true)
  }
 }
 document.addEventListener('click',e=>{
  if(!phone.contains(e.target)){dismissPlayer(e.target);return}
+ // The list uses native scrolling and clicks so a swipe cannot start a game.
+ if(favorites.contains(e.target)){
+  if(!dismissPlayer(e.target)&&!modal){
+   const b=e.target.closest('button')
+   if(b)act(b.dataset.do)
+  }
+  return
+ }
  // Physical taps are handled by release(), including taps captured by #phone.
  if(e.detail!==0||dismissPlayer(e.target))return
  const b=e.target.closest('button')
  if(b)act(b.dataset.do)
 })
 phone.onpointerdown=e=>{
- if(locked||drag||e.button!==0)return
+ if(locked||drag||e.button!==0||favorites.contains(e.target))return
  const b=e.target.closest('button'),player=dock.contains(e.target)
  const r=(immersive&&!player?cards:phone).getBoundingClientRect()
  if(expanded&&!modal&&!player)e.preventDefault()
@@ -664,7 +723,7 @@ phone.onpointermove=e=>{
    d.range=placeDock()
   }else if(immersive)d.kind=!expanded&&!paused&&idx===1&&!d.b?'catch':'ignore'
   else if(page==='home'){d.kind='pull';paint(games[idx])}
-  else if(empty())d.kind='ignore'
+  else if(listing())d.kind='ignore'
   else if(Math.abs(dy)>Math.abs(dx)*1.08){
    if(expanded)toggleBar(false)
    d.kind='slide';games.forEach(paint)
@@ -682,7 +741,7 @@ phone.onpointermove=e=>{
   if(dy>7)cancelHomeHint()
   d.p=clamp(dy,0,threshold())+Math.sqrt(Math.max(0,dy-threshold()))*6
   drawPull(d.p)
- }else if(d.kind==='slide'&&feedIds().length>1){
+ }else if(d.kind==='slide'&&order.length>1){
   d.p=clamp(dy*.94,-d.r.height,d.r.height);layout(d.p)
  }else if(d.kind==='catch'){
   const g=games[1]
@@ -712,7 +771,7 @@ function release(e,cancel=false){
   else if(modal){if(d.target===shade)closeSheet()}
   else if(d.player)return
   else if(page==='feed'){
-   if(empty())return
+   if(listing())return
    if(!immersive){setImmersive(true);return}
    if(g.external||paused)return
    if(g.paused)g.paused=false
@@ -726,6 +785,7 @@ phone.onpointerup=e=>release(e)
 phone.onpointercancel=e=>release(e,true)
 phone.onlostpointercapture=e=>release(e,true)
 phone.addEventListener('wheel',e=>{
+ if(page==='feed'&&listing()&&!modal&&!expanded)return
  e.preventDefault()
  if(locked||modal||drag||Math.abs(e.deltaY)<5||performance.now()-wheelTime<600)return
  wheelTime=performance.now()
@@ -740,30 +800,30 @@ window.addEventListener('keydown',e=>{
  }
  if(immersive){
   if(e.key==='Escape'){e.preventDefault();setImmersive(false)}
-  else if(!empty()&&!paused&&!games[idx].external&&['ArrowLeft','ArrowRight'].includes(e.key))tapGame(games[idx],e.key==='ArrowLeft'?100:290,H*.4)
+  else if(!paused&&!games[idx].external&&['ArrowLeft','ArrowRight'].includes(e.key))tapGame(games[idx],e.key==='ArrowLeft'?100:290,H*.4)
   return
  }
  if(e.key==='Escape'){
   if(page==='feed')act('home')
   return
  }
+ if(page==='feed'&&listing())return
  if(e.target.closest('button'))return
  if(['ArrowDown','ArrowUp','Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault()
   if(dismissPlayer(e.target))return
   if(page==='home')act('enter')
-  else if(empty())switchTab('browse')
   else if(['ArrowDown','ArrowUp'].includes(e.key))moveFeed(e.key==='ArrowDown'?1:-1)
   else setImmersive(true)
  }
 })
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&immersive&&!empty())pausePlay(true);syncFrames()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&immersive)pausePlay(true);syncFrames()})
 function paint(g){
  if(!g.external)render(immersive&&idx===g.id?g:g.demo)
 }
 function frame(ms){
  const dt=clamp((ms-frameTime)/1000,0,.05);frameTime=ms
- if(!document.hidden&&!locked&&page==='feed'&&!modal&&!empty()&&!games[idx].external&&!expanded&&!paused&&drag?.kind!=='slide'&&drag?.kind!=='dock'){
+ if(!document.hidden&&!locked&&page==='feed'&&!modal&&!listing()&&!games[idx].external&&!expanded&&!paused&&drag?.kind!=='slide'&&drag?.kind!=='dock'){
   const g=games[idx]
   if(immersive)tick(g,dt)
   else {g.demo.height=H;autoPlay(g.demo,dt)}
