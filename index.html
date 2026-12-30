@@ -7,7 +7,7 @@
 <title>酷狗音乐 · 二楼刷游戏｜交互原型</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/dog.webp">
-<link rel="stylesheet" href="style.css?v=fav1">
+<link rel="stylesheet" href="style.css?v=explore1">
 </head>
 <body>
 <section id="boot" aria-labelledby="bootTitle">
@@ -23,9 +23,29 @@
     <div id="status"><span>19:27</span><svg viewBox="0 0 80 15" width="80"><path d="M2 12V9m5 3V7m5 5V5m5 7V3" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><path d="M25 5q9-8 18 0l-2 2q-7-6-14 0zm3.5 3.5q5.5-5 11 0l-2 2q-3.5-3-7 0zM32 12q2-2 4 0l-2 2zM74 6h1q2 1.5 0 4h-1" fill="currentColor"/><rect x="50" y="2" width="23" height="12" rx="4" fill="currentColor" opacity=".5"/><path d="M62 2H54q-4 0-4 4v4q0 4 4 4h8z" fill="currentColor"/></svg></div>
     <nav>
       <button data-do="home" aria-label="返回酷狗首页" data-icon="back"></button>
-      <div id="tabs"><button class="active" data-do="browse" aria-pressed="true">推荐</button><button data-do="mine" aria-pressed="false">收藏</button></div>
+      <div id="tabs"><button class="active" data-do="browse" aria-pressed="true">推荐</button><button data-do="explore" aria-pressed="false">探索</button><button data-do="mine" aria-pressed="false">收藏</button></div>
       <button data-do="all" aria-label="全部游戏" data-icon="grid"></button>
+      <button id="settings" data-do="settings" hidden>设置</button>
     </nav>
+    <section id="explore" aria-label="探索" hidden>
+      <div id="exploreScroll">
+        <h1>玩游戏领金币</h1>
+        <div class="wallet">
+          <button data-do="balance"><span><i class="gold">¥</i>我的金币</span><b id="coins"></b></button>
+          <button data-do="cash"><span>可提现金</span><b id="cash"></b></button>
+        </div>
+        <button class="dailyTitle" data-do="rules"><b>每日游戏挑战</b><span>最多可赚1000金币</span></button>
+        <div id="tasks"></div>
+        <h2>休闲单机</h2>
+        <div id="spotlight" role="group" aria-label="精选游戏">
+          <button id="feature" data-do="try2"><img id="match" alt="彩色消除，爽炸消除，快乐无限！" src="assets/match.webp"><span id="featureArt"></span><span id="featureReward"></span></button>
+          <div id="pages"></div>
+        </div>
+        <ul id="picks"></ul>
+        <small class="terms">金币和金额仅供演示，不能提现</small>
+      </div>
+      <button class="backHome" data-do="home">回到首页</button>
+    </section>
     <section id="favorites" aria-label="我的收藏" hidden>
       <div class="favHeader"><span id="favCount"></span><button id="manage" data-do="manage" aria-pressed="false">管理</button></div>
       <ul id="favList"></ul>
@@ -86,6 +106,7 @@
   <input type="file" id="file" accept="audio/*" hidden>
   <audio id="audio" preload="none" src="assets/softbreeze.mp3"></audio>
 </main>
-<script src="game.js?v=fav1"></script>
-<script src="app.js?v=fav1"></script>
+<script src="game.js?v=explore1"></script>
+<script src="explore.js?v=explore1"></script>
+<script src="app.js?v=explore1"></script>
 </body></html>

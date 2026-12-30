@@ -162,7 +162,7 @@ function canHear(g){
 }
 function playEffect(g){
  if(!canHear(g))return
- const sound=effects[g.id].audio
+ const sound=effects[g.id%effects.length].audio
  sound.currentTime=0
  sound.play().catch(()=>{})
 }
@@ -177,17 +177,19 @@ function syncSound(){
  btn.setAttribute('aria-label',btn.title)
  btn.setAttribute('aria-pressed',String(manual))
  btn.innerHTML=icon(music||manual?'silent':'speaker')
- effects.forEach(({audio},id)=>{if(!audio.paused&&!canHear(games[id]))audio.pause()})
+ effects.forEach(({audio},id)=>{if(!audio.paused&&(!canHear(g)||id!==g.id%effects.length))audio.pause()})
 }
 function setManualMute(g,value){
  mutedGames[g.icon]=value;save('gameMute',mutedGames);syncFrames()
  toast(value?'游戏已静音':audio.paused?'游戏声音已开启':'暂停音乐后恢复游戏声音')
 }
+let dockMoved=!!load('freePlayerV2',null)
 const position=load('freePlayerV2',{x:.006,y:.367})
 const favorites=$('#favorites'),favList=$('#favList'),manage=$('#manage')
-const listing=()=>inMine&&!immersive
+const listing=()=>(inMine||inExplore)&&!immersive
 let managing=false,favOffset=0
-const favDetail=['左右点按，踩着云朵往上跳','左右拖动，接住下落的音符','点按相连的同色水果','左右走位，招募弓手闯关','长按发射，推落金币','点蛇头，按顺序移开小蛇','旋转木盒，送小鸭回窝']
+const favDetail=['左右点按，踩着云朵往上跳','左右拖动，接住下落的音符','点按相连的同色水果','左右走位，招募弓手闯关','长按发射，推落金币','点蛇头，按顺序移开小蛇','旋转木盒，送小鸭回窝','播种、浇水，收获大西瓜','按顺序点字，护送阿斗','在金环重合时点按聚灵']
+initExplore()
 function renderFavorites(){
  const offset=favorites.hidden?favOffset:favorites.scrollTop
  favorites.hidden=!saved.length
@@ -222,8 +224,9 @@ function toast(str){
 function placeDock(){
  const size=ball.offsetWidth,w=phone.clientWidth,h=phone.clientHeight
  const maxX=w-size-6,maxY=h-size-6
- const right=position.x>.5
- const x=3+position.x*maxX,y=3+position.y*maxY
+ const anchor=inExplore&&listing()&&!dockMoved?{x:.98,y:.15}:position
+ const right=anchor.x>.5
+ const x=3+anchor.x*maxX,y=3+anchor.y*maxY
  dock.classList.toggle('right',right)
  if(expanded)translateDock(right?w*.958-size:w*.042,clamp(y,8,h-size-8))
  else translateDock(x,y)
@@ -281,7 +284,8 @@ $('#file').onchange=e=>{
 function closeSheet(){shade.hidden=true;modal='';syncFrames()}
 function showSheet(tab){
  modal=tab;shade.hidden=false;sheet.className=tab;syncFrames()
- if(tab==='songs'){
+ if(['settings','rules','balance','cash'].includes(tab))rewardSheet(tab)
+ else if(tab==='songs'){
   sheet.innerHTML='<h2>播放列表</h2>'
   tracks.forEach((tr,i)=>{
    const btn=document.createElement('button');btn.className='row';btn.dataset.do='song'+i
@@ -293,9 +297,10 @@ function showSheet(tab){
   updatePlayer()
  }else{
   sheet.innerHTML='<h2>全部游戏</h2>'
-  order.forEach(i=>{
+  const catalog=[...order,7,8,9]
+  catalog.forEach(i=>{
    const g=games[i], state=g.visited||g.phase==='play'?'继续':g.phase==='end'?'再玩':'去玩'
-   const line=g.external?g.desc:(g.phase==='play'?'本局 '+g.score+' 分 · ':'')+(recent.includes(i)?'最高 '+best[i]+' 分':['左右点按','左右拖动','点击消除'][i])
+   const line=g.external||i>=7?g.desc:(g.phase==='play'?'本局 '+g.score+' 分 · ':'')+(recent.includes(i)?'最高 '+best[i]+' 分':['左右点按','左右拖动','点击消除'][i])
    sheet.insertAdjacentHTML('beforeend','<button class="row" data-do="go'+i+'"><img class="thumb'+i+'" alt="" src="'+thumbPath(g.icon)+'"><div>'+g.title+'<small>'+line+'</small></div><em>'+state+'</em></button>')
   })
  }
@@ -309,37 +314,41 @@ function updateRail(){
  b.lastChild.textContent=v?'已收藏':'收藏'
  phone.classList.toggle('embedded',!listing()&&games[idx].external)
  for(const tab of $$('#tabs button')){
-  const active=tab.dataset.do===(inMine?'mine':'browse')
+  const active=tab.dataset.do===(inMine?'mine':inExplore?'explore':'browse')
   tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active))
  }
- phone.classList.toggle('library',listing())
+ phone.classList.toggle('library',listing()&&inMine)
+ const showExplore=listing()&&inExplore
+ phone.classList.toggle('exploring',showExplore)
+ $('#settings').hidden=explore.hidden=!showExplore
+ $('nav [data-do="all"]').hidden=showExplore
+ if(showExplore)renderExplore()
  cards.hidden=rail.hidden=swipe.hidden=listing()
- if(listing())renderFavorites()
+ if(listing()&&inMine)renderFavorites()
  else favorites.hidden=$('#empty').hidden=true
  placeDock();syncFrames()
 }
 function switchTab(tab){
- const mine=tab==='mine'
- if(mine===inMine){
-  if(mine&&immersive)setImmersive(false)
+ const mine=tab==='mine',discover=tab==='explore'
+ if(mine===inMine&&discover===inExplore){
+  if((mine||discover)&&immersive)setImmersive(false)
   return
  }
  $('#toast').style.opacity=0
- if(mine){
-  lastAll=idx;resumeAll=immersive
- }else{
-  if(listing()&&!favorites.hidden)favOffset=favorites.scrollTop
-  idx=lastAll
- }
+ if(!inMine&&!inExplore){lastAll=idx;resumeAll=immersive}
+ if(!favorites.hidden)favOffset=favorites.scrollTop
+ if(!explore.hidden)exploreOffset=exploreScroll.scrollTop
  managing=false
  inMine=mine
- const play=!mine&&resumeAll
+ inExplore=discover
+ if(tab==='browse')idx=lastAll
+ const play=tab==='browse'&&resumeAll
  if(immersive!==play)setImmersive(play)
  else{
   if(play)activateGame()
   updateRail();resize()
  }
- const target=listing()?(saved.length?favorites:$('#empty')):cards
+ const target=discover?explore:listing()?(saved.length?favorites:$('#empty')):cards
  if(!reduced&&!immersive)target.animate([{opacity:.55,transform:'translateX('+(mine?12:-12)+'px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
 }
 function starGame(id=idx){
@@ -360,7 +369,7 @@ function chooseFavorite(id){
  setImmersive(true)
 }
 function layout(offset=0){
- const ids=order,n=ids.length,current=ids.indexOf(idx)
+ const ids=order.includes(idx)?order:[idx],n=ids.length,current=ids.indexOf(idx)
  for(const g of games){
   const rank=ids.indexOf(g.id)
   let pos=(rank-current+n)%n
@@ -509,7 +518,7 @@ function setImmersive(on){
  }
  updateRail();resize()
  if(!on){
-  const target=listing()
+  const target=inExplore?$('#tabs [data-do="explore"]'):listing()
    ? favList.querySelector('[data-do="favorite'+idx+'"]')||(saved.length?manage:$('#empty button'))
    : games[idx].el.querySelector('[data-do=immerse]')
   target?.focus({preventScroll:true})
@@ -629,6 +638,7 @@ function floorChange(enter,p,ms=dur){
   home.hidden=enter;wash.hidden=enter;pull.style.display='none'
   page=enter?'feed':'home';$('#feed').inert=!enter
   if(!enter)drawPull(0)
+  if(enter&&openExplore){openExplore=false;switchTab('explore')}
   syncFrames()
  })
 }
@@ -649,10 +659,11 @@ function act(a){
  if(a==='local'){$('#file').click();return}
  if(a==='close'){closeSheet();return}
  if(a.startsWith('song')){selectTrack(+a.slice(4));return}
- if(['browse','mine'].includes(a)){
+ if(['browse','mine','explore'].includes(a)){
   switchTab(a);return
  }
- if(listing()){
+ if(inExplore&&listing()&&exploreAction(a))return
+ if(inMine&&listing()){
   if(a==='manage'){managing=!managing;renderFavorites();return}
   if(a.startsWith('favorite')){chooseFavorite(+a.slice(8));return}
   if(a.startsWith('remove')&&managing){
@@ -667,7 +678,7 @@ function act(a){
   if(a==='unimmerse')setImmersive(false)
   if(a==='pauseGame')pausePlay(!paused)
   if(a==='saveGame')starGame()
-  if(a==='next'){setImmersive(false);if(!inMine)moveFeed(1)}
+  if(a==='next'){setImmersive(false);if(!listing())moveFeed(1)}
   return
  }
  if(a==='immerse'){setImmersive(true);return}
@@ -681,14 +692,22 @@ function act(a){
  if(a==='star')starGame()
  if(a.startsWith('go')){
   const i=+a.slice(2);closeSheet()
-  inMine=false;managing=false;idx=i;layout();updateRail();setImmersive(true)
+  if(!order.includes(i)){
+   switchTab('explore');exploreAction('try'+i);return
+  }
+  inMine=inExplore=false;managing=false;idx=i;layout();updateRail();setImmersive(true)
  }
 }
+// Ignore the synthetic click after a pointer release closes an overlay or game.
+let listPress=false
+document.addEventListener('pointerdown',e=>{
+ if(e.isPrimary)listPress=favorites.contains(e.target)||explore.contains(e.target)
+},true)
 document.addEventListener('click',e=>{
  if(!phone.contains(e.target)){dismissPlayer(e.target);return}
  // The list uses native scrolling and clicks so a swipe cannot start a game.
- if(favorites.contains(e.target)){
-  if(!dismissPlayer(e.target)&&!modal){
+ if(favorites.contains(e.target)||explore.contains(e.target)){
+  if((e.detail===0||listPress)&&!dismissPlayer(e.target)&&!modal){
    const b=e.target.closest('button')
    if(b)act(b.dataset.do)
   }
@@ -700,7 +719,7 @@ document.addEventListener('click',e=>{
  if(b)act(b.dataset.do)
 })
 phone.onpointerdown=e=>{
- if(locked||drag||e.button!==0||favorites.contains(e.target))return
+ if(locked||drag||e.button!==0||favorites.contains(e.target)||explore.contains(e.target))return
  const b=e.target.closest('button'),player=dock.contains(e.target)
  const r=(immersive&&!player?cards:phone).getBoundingClientRect()
  if(expanded&&!modal&&!player)e.preventDefault()
@@ -756,6 +775,8 @@ function release(e,cancel=false){
  if(d.kind==='dock'){
   if(!cancel){
    if(!expanded)position.x=(d.newX-3)/d.range[0]
+   else if(inExplore&&listing()&&!dockMoved)position.x=.98
+   dockMoved=true
    position.y=(d.newY-3)/d.range[1]
    save('freePlayerV2',position)
   }
@@ -823,6 +844,10 @@ function paint(g){
 }
 function frame(ms){
  const dt=clamp((ms-frameTime)/1000,0,.05);frameTime=ms
+ if(page==='feed'&&!document.hidden&&!locked&&!modal&&!expanded&&!paused){
+  if(immersive&&(games[idx].external||games[idx].phase==='play'))awardPlay(dt)
+  if(inExplore&&!immersive&&checkDay()){exploreOffset=exploreScroll.scrollTop;renderExplore()}
+ }
  if(!document.hidden&&!locked&&page==='feed'&&!modal&&!listing()&&!games[idx].external&&!expanded&&!paused&&drag?.kind!=='slide'&&drag?.kind!=='dock'){
   const g=games[idx]
   if(immersive)tick(g,dt)
@@ -876,10 +901,10 @@ function prepareFrame(g){
  }).finally(()=>{g.ready=g.fail=null})
 }
 games[5].savedRun=load('snakeProgress',null)
-let mediaReady=false
+let mediaReady=false,openExplore=mode==='#explore'
 async function prepare(){
  launch.hidden=true;meter.hidden=false
- const direct=location.hash==='#game'
+ const direct=mode==='#game'||mode==='#explore'
  try{
   showLoad(0,'正在准备游戏和音乐','首次加载需要一点时间，请保持页面打开')
   if(typeof preloadAll==='function')await preloadAll((fraction,done,total)=>{
@@ -889,7 +914,7 @@ async function prepare(){
   if(!mediaReady){await loadMedia();mediaReady=true}
   const imported=games.filter(g=>g.external).reverse()
   let n=0
-  const show=()=>showLoad(90+10*n/imported.length,'正在启动游戏','已就绪 '+(n+3)+' / '+games.length)
+  const show=()=>showLoad(90+10*n/imported.length,'正在启动游戏','已就绪 '+(n+games.length-imported.length)+' / '+games.length)
   show()
   const results=await Promise.allSettled(imported.map(async g=>{
    if(g.icon==='snake'){
@@ -900,8 +925,8 @@ async function prepare(){
   }))
   const failed=results.find(r=>r.status==='rejected')
   if(failed)throw failed.reason
-  $('#bootText').textContent='7 款游戏已就绪'
-  $('#bootHint').textContent=direct?'轻点开玩，上滑换游戏':'进入后下拉首页，就能刷游戏'
+  $('#bootText').textContent=games.length+' 款游戏已就绪'
+  $('#bootHint').textContent=openExplore?'进入探索，挑一款游戏试玩':direct?'轻点开玩，上滑换游戏':'进入后下拉首页，就能刷游戏'
   launch.textContent=direct?'进入二楼':'进入酷狗音乐'
   launch.onclick=()=>{
    boot.remove();phone.inert=false;phone.classList.remove('preparing')

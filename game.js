@@ -8,10 +8,13 @@ const textInfo = [
  ['箭向三国','左右拖动，自动攻击，带领弓手闯关','arrow'],
  ['推落真相','长按发射，看看能推下多少金币','coin'],
  ['蛇蛇快跑·星火营地','点蛇头，让小蛇按顺序离开棋盘','snake'],
- ['转转小黄鸭','左右旋转木盒，帮小黄鸭回窝','duck']
+ ['转转小黄鸭','左右旋转木盒，帮小黄鸭回窝','duck'],
+ ['梦幻农场','播种、浇水，收获大西瓜','farm'],
+ ['赵云与阿斗','按顺序点字，护送阿斗','guard'],
+ ['小小仙域','在金环重合时点按聚灵','spirit']
 ]
 const art = {}, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-for (let id of 'dog cloud note pink cyan star berry orange blue'.split(' ')) {
+for (let id of 'dog cloud note pink cyan star berry orange blue spirit'.split(' ')) {
  const img = new Image(); img.fetchPriority='low'; img.src='assets/'+id+'.webp'; art[id]=img
 }
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem('kg_'+k))??f}catch{return f}}
@@ -24,6 +27,15 @@ function rnd(n){return Math.floor(Math.random()*n)}
 const fruit=['berry','orange','blue']
 const initBoard=()=>[0,0,1,2,2,1, 2,0,1,1,2,2, 2,2,0,1,0,0, 1,0,0,2,0,1, 1,1,2,2,1,1, 0,0,1,2,2,0]
 function reset(g) {
+ if(g.id>=7){
+  g.stageNo=0;g.feedback=''
+  g.cells=Array(9).fill(0)
+  if(g.id===8){
+   for(let i=0;i<9;i++){
+    const j=rnd(i+1);g.cells[i]=g.cells[j];g.cells[j]=i
+   }
+  }
+ }
  Object.assign(g,{phase:'idle',paused:false,t:0,score:0,fx:[],steps:12,board:initBoard(),fall:[],drops:[],x:195,life:3,
    since:0,jump:0,side:[-1,1,-1,1,-1],time:1,reason:'',fresh:false,cool:0,miss:0})
 }
@@ -33,13 +45,13 @@ const games=textInfo.map(([title,desc,icon],id)=>{
  el.innerHTML='<canvas aria-label="'+title+'"></canvas><div class="info"><b>'+title+'</b><p>'+desc+'</p></div>'
  cards.append(el)
  const ctx=el.firstChild.getContext('2d')
- if(id>=3){
+ if(id>=3&&id<=6){
   el.classList.add('imported',icon)
   el.firstChild.remove()
   el.insertAdjacentHTML('afterbegin','<div class="stage"><span class="loading">正在加载'+title+'</span></div>')
  }
  el.insertAdjacentHTML('beforeend','<button class="preview" data-do="immerse" aria-label="点击开玩，'+title+'"><span>点击开玩</span></button>')
- let g={id,title,desc,icon,el,ctx,external:id>=3}; reset(g)
+ let g={id,title,desc,icon,el,ctx,external:id>=3&&id<=6}; reset(g)
  if(!g.external){
   g.demo={id,ctx,demoMode:true};reset(g.demo);begin(g.demo)
  }
@@ -80,7 +92,7 @@ function points(g,num,x,y,color='#ffeb50'){
  if(!g.demoMode)playEffect(g)
  g.score+=num; burst(g,x,y,color)
  g.fx.push({x,y:y-18,dx:0,dy:-115,color:'#fff',life:.68,txt:'+'+num})
- if(!g.demoMode&&g.score>best[g.id]){best[g.id]=g.score;save('best',best);g.fresh=true}
+ if(!g.demoMode&&g.score>(best[g.id]||0)){best[g.id]=g.score;save('best',best);g.fresh=true}
 }
 function finish(g,msg){g.reason=msg;g.phase='end';g.cool=.32}
 function begin(g){
@@ -107,6 +119,7 @@ function tapGame(g,x,y){
   begin(g)
   if(g.id!==2)return
  }
+ if(g.id>=7)return tapTrial(g,x,y)
  if(g.id===0){
   if(g.jump>0)return
   if((x<195?-1:1)===g.side[1])hop(g)
@@ -194,7 +207,8 @@ function render(g){
   sparkle(x,y,Math.max(0,2+Math.sin(i+t*2)*2.25),'#ffffffc0')
  }
  const idle=g.phase==='idle', end=g.phase==='end'
- if(!id){  const p=g.jump?1-g.jump/.33:0, move=p*p*(3-2*p), s=g.side
+ if(id>=7)renderTrial(g,c,box,label,sprite)
+ else if(!id){  const p=g.jump?1-g.jump/.33:0, move=p*p*(3-2*p), s=g.side
   const height=i=>H*(.606-(i-move)*.139), X=i=>195+s[i]*85
   for(let i=4;i>=0;i--){
    const y=height(i),x=X(i),w=i===0?155-30*move:126+(i===1?move*29:0)-Math.max(0,i-1)*10
@@ -253,7 +267,7 @@ function render(g){
    box(250,H*.137-15,91,30,15,'#25320c66');label('剩 '+g.steps+' 步',295,H*.137,15)
   }
  }
- if(!idle&&!end)label(String(g.score),195,H*(id===2?.137:.151),Math.min(50,H*(id===2?.044:.058)))
+ if(id<7&&!idle&&!end)label(String(g.score),195,H*(id===2?.137:.151),Math.min(50,H*(id===2?.044:.058)))
  if(idle){
   const y=H*.69, h=Math.min(47,H*.062),w=172
   c.save();c.translate(195,y+Math.sin(t*3)*1.6)
@@ -278,10 +292,88 @@ function render(g){
   sprite('star',195,y-h/2,71,-.15)
   label(g.reason,195,y-h*.294,16,'#4c5870',600,false)
   label(g.score+' 分',195,y-h*.073,39,'#101c39',800,false)
-  label(g.fresh?'刷新了最高分！':'最高 '+best[g.id]+' 分',195,y+h*.109,14,'#4980db',600,false)
+  label(g.fresh?'刷新了最高分！':'最高 '+(best[g.id]||0)+' 分',195,y+h*.109,14,'#4980db',600,false)
   for(let i=0;i<2;i++){
    box(68+132*i,y+h*.24,122,h*.179,24,i?'#e8efff':'#167dfc')
-   label(i?(inMine?'返回收藏':'下一个'):'再来一局',129+132*i,y+h*.33,16,i?'#1976ef':'white',650,false)
+   label(i?(inMine?'返回收藏':inExplore?'返回探索':'下一个'):'再来一局',129+132*i,y+h*.33,16,i?'#1976ef':'white',650,false)
   }
  }
+}
+
+// Short playable trials reached from Explore and Favorites.
+function trialSize(){return Math.min(100,H*.128)}
+function trialCell(i){
+ const step=trialSize()
+ return [195+(i%3-1)*step,H*.49+(Math.floor(i/3)-1)*step]
+}
+function spiritRadius(t){return 87+35*Math.cos(t*2.8)}
+function tapTrial(g,x,y){
+ if(g.cool)return
+ if(g.id===9){
+  const gap=Math.abs(spiritRadius(g.t)-88)
+  const hit=gap<11
+  g.feedback=hit?'完美聚灵！':gap<21?'灵气汇聚':'再靠近金环一点'
+  g.cool=.38
+  points(g,hit?30:gap<21?15:5,195,H*.49,'#89eaff')
+  if(++g.stageNo===12)finish(g,g.score>=240?'渡劫成功':'修炼完成')
+  return
+ }
+ const i=g.cells.findIndex((_,j)=>{
+  const [cx,cy]=trialCell(j)
+  return Math.max(Math.abs(x-cx),Math.abs(y-cy))<trialSize()*.46
+ })
+ if(i<0)return
+ const [cx,cy]=trialCell(i)
+ if(g.id===7){
+  if(g.cells[i]===3)return
+  const level=++g.cells[i]
+  points(g,[0,1,3,10][level],cx,cy,'#ffcc46')
+  if(level===3&&++g.stageNo===9)finish(g,'西瓜大丰收！')
+ }else{
+  if(g.cells[i]!==g.stageNo){
+   g.miss=.28;g.bad=i
+   if(!--g.life)finish(g,'突围失败')
+   return
+  }
+  points(g,10+g.stageNo*2,cx,cy,'#ffbb44')
+  if(++g.stageNo===9)finish(g,'成功护送阿斗！')
+ }
+}
+function renderTrial(g,c,box,label,sprite){
+ const id=g.id,size=trialSize(),y=H*.49
+ const words='赵云挥枪破阵救阿斗'
+ const caption=id===7?'点空地播种，再点浇水，最后收瓜':id===8?'按上方顺序点字，护送阿斗突围':'蓝环与金环重合时，点屏幕聚灵'
+ const ink=id===7?'#724321':'#5c2812'
+ label(textInfo[id][0],195,H*.097,28)
+ label(caption,195,H*.157,16)
+ if(id===9){
+  for(const [r,color] of [[88,'#ffde78'],[spiritRadius(g.t),'#93faff']]){
+   c.save();c.beginPath();c.arc(195,y,r,0,Math.PI*2);c.strokeStyle=color;c.shadowBlur=16;c.shadowColor=color;c.lineWidth=5;c.stroke();c.restore()
+  }
+  c.save();c.beginPath();c.arc(195,y,45,0,Math.PI*2);c.clip()
+  sprite('spirit',195,y,97);c.restore()
+  label(g.cool?g.feedback:'聚灵  '+g.stageNo+' / 12',195,y+159,20,'#ffefb9')
+ }else{
+  if(id===8){
+   for(let j=0;j<9;j++){
+    const x=195+(j-4)*33
+    if(j===g.stageNo)box(x-15,H*.239-18,30,36,7,'#ffbb3b')
+    label(words[j],x,H*.239,21,j===g.stageNo?ink:j<g.stageNo?'#ffffff69':'#fff')
+   }
+  }else label('已收获  '+g.stageNo+' / 9',195,H*.238,21,'#fff9cb')
+  box(195-size*1.5-5,y-size*1.5-5,size*3+10,size*3+14,22,id===7?'#734516':'#532619')
+  g.cells.forEach((v,i)=>{
+   const [cx,cy]=trialCell(i),w=size*.92
+   const x=cx+(g.miss&&i===g.bad?4*Math.sin(g.t*68):0)
+   const done=id===7?v===3:v<g.stageNo
+   box(x-w/2,cy-w/2,w,w,13,done?'#af7843':id===7?'#ffe3a8':'#fff0c7')
+   if(id===7){
+    label(['＋','🌱','🍉','✓'][v],x,cy-w*.1,w*.38,done?'#ffe78d':ink,600,false)
+    label(['播种','浇水','收瓜','已收获'][v],x,cy+w*.29,14,done?'#fff6de':ink,600,false)
+   }else label(done?'✓':words[v],x,cy,w*.47,done?'#ffdead':ink,700,false)
+  })
+ }
+ const footer=id===8?'   ·   剩余 '+g.life+' 次机会':''
+ box(62,H*.825-23,266,46,23,'#08143366')
+ label(g.score+' 分'+footer,195,H*.825,19)
 }
